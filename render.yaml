@@ -3,11 +3,9 @@ services:
     name: cloudwise-backend
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npx next start --hostname 0.0.0.0 --port $PORT
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: ROLL_NUMBER
         sync: false
       - key: DATABASE_URL
