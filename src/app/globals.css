@@ -1,33 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b1220;
-  --foreground: #e8eef7;
-  --navy: #0b1220;
-  --accent: #7eb0ea;
-  --card: #121a2b;
-  --border: #2a3a52;
-  --muted: #9aabc0;
-  --panel: #172235;
-  --input: #0f1726;
-  --highlight: #1a3358;
+  --background: #f6f1e7;
+  --foreground: #231f1a;
+  --surface: #fcf9f2;
+  --panel: #ede4d3;
+  --panel-strong: #e4d8c3;
+  --border: #d9ccb6;
+  --border-strong: #c4b397;
+  --muted: #695e4f;
+  --accent: #9a5b25;
+  --accent-hover: #7c471a;
+  --accent-soft: #f3e4d2;
+  --sage: #2f6b56;
+  --sage-soft: #e3efe9;
+  --danger: #a3332d;
+  --danger-soft: #fbeae8;
+  --input: #fffdf9;
+  --highlight: #efe3cf;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 12% 0%, rgba(154, 91, 37, 0.08) 0px, transparent 52%),
+    radial-gradient(at 88% 8%, rgba(47, 107, 86, 0.07) 0px, transparent 48%);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.beige-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(35, 31, 26, 0.04),
+    0 10px 26px -14px rgba(84, 64, 38, 0.14);
+}
+
+.beige-subpanel {
+  background-color: var(--panel);
+  border: 1px solid var(--border);
 }
 
 input,
@@ -42,7 +74,14 @@ select,
 textarea {
   background: var(--input);
   color: var(--foreground);
-  border-color: var(--border);
+  border-color: var(--border-strong);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(154, 91, 37, 0.25);
+  border-color: var(--accent);
 }
 
 input[readonly] {
@@ -52,10 +91,10 @@ input[readonly] {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--muted);
+  color: #8c7f6e;
 }
 
 option {
-  background: var(--card);
+  background: var(--surface);
   color: var(--foreground);
 }

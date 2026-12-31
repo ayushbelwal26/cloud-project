@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { EstimateResults } from "@/components/EstimateResults";
 import {
@@ -85,6 +86,7 @@ export function WorkloadAdvisor() {
   const [saveMessage, setSaveMessage] = useState("");
   const [saveError, setSaveError] = useState("");
   const [savedUrl, setSavedUrl] = useState("");
+  const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
 
   async function analyze() {
@@ -94,6 +96,8 @@ export function WorkloadAdvisor() {
     setSaveMessage("");
     setSaveError("");
     setSavedUrl("");
+    setCopied(false);
+
     if (Object.keys(localErrors).length > 0) {
       setResult(null);
       return;
@@ -132,6 +136,7 @@ export function WorkloadAdvisor() {
     setSaveMessage("");
     setSaveError("");
     setSavedUrl("");
+    setCopied(false);
     try {
       const response = await fetch(apiUrl("/api/scenarios"), {
         method: "POST",
@@ -146,7 +151,7 @@ export function WorkloadAdvisor() {
         setSaveError(data.error || "The scenario could not be saved.");
         return;
       }
-      setSaveMessage("Scenario saved successfully.");
+      setSaveMessage("Scenario saved to Neon PostgreSQL.");
       setSavedUrl(data.url);
     } catch {
       setSaveError("Could not reach the save API. The scenario was not saved.");
@@ -155,8 +160,18 @@ export function WorkloadAdvisor() {
     }
   }
 
+  async function copyShareableUrl() {
+    if (!savedUrl) return;
+    const fullUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${savedUrl}`
+        : savedUrl;
+    await navigator.clipboard.writeText(fullUrl);
+    setCopied(true);
+  }
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <WorkloadForm
         values={values}
         errors={errors}
@@ -166,52 +181,101 @@ export function WorkloadAdvisor() {
       />
 
       {apiError ? (
-        <p className="rounded border border-[#7f1d1d] bg-[#3a1d1d] px-4 py-3 text-sm text-[#fecaca]">
+        <div
+          role="alert"
+          className="rounded-xl border border-[#dfb4b0] bg-[#fbeae8] px-4 py-3 text-sm font-medium text-[#a3332d]"
+        >
           {apiError}
-        </p>
+        </div>
       ) : null}
 
       {result ? (
-        <>
+        <div className="space-y-8">
           <EstimateResults result={result} />
-          <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5 shadow-sm">
-            <h2 className="text-lg font-semibold">Save scenario</h2>
-            <p className="mt-1 text-sm text-[#9aabc0]">
-              Saved scenarios are stored in PostgreSQL and can be opened later
-              from a shareable URL.
-            </p>
-            <label className="mt-4 block text-sm">
-              <span className="font-medium">Scenario name</span>
-              <input
-                className="mt-1 w-full rounded border border-[#2a3a52] px-3 py-2"
-                value={scenarioName}
-                onChange={(event) => setScenarioName(event.target.value)}
-              />
-            </label>
-            <button
-              type="button"
-              onClick={saveScenario}
-              disabled={saving}
-              className="mt-4 rounded bg-[#2b6cb0] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-            >
-              {saving ? "Saving..." : "Save Scenario"}
-            </button>
-            {saveMessage ? (
-              <p className="mt-3 text-sm text-[#86efac]">{saveMessage}</p>
+
+          <section className="beige-card rounded-2xl p-6 sm:p-7">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="flex-1">
+                <span className="inline-flex rounded-full border border-[#d9ccb6] bg-[#ede4d3] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#2f6b56]">
+                  Cloud Persistence
+                </span>
+                <h2 className="font-display mt-2 text-xl font-semibold text-[#231f1a]">
+                  Save scenario for sharing &amp; comparison
+                </h2>
+                <p className="mt-1 text-sm text-[#695e4f]">
+                  Persist this workload in PostgreSQL to generate a permanent{" "}
+                  <code className="rounded bg-[#ede4d3] px-1.5 py-0.5 font-mono text-xs">
+                    /scenario/&#123;id&#125;
+                  </code>{" "}
+                  link and compare it side-by-side.
+                </p>
+
+                <label className="mt-4 block max-w-lg text-sm">
+                  <span className="font-semibold text-[#231f1a]">
+                    Scenario name
+                  </span>
+                  <input
+                    className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
+                    placeholder="e.g. ABES ERP Baseline - Autumn Sem"
+                    value={scenarioName}
+                    onChange={(event) => setScenarioName(event.target.value)}
+                  />
+                </label>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={saveScenario}
+                  disabled={saving}
+                  className="rounded-xl bg-[#2f6b56] px-5 py-2.5 text-sm font-semibold text-[#fcf9f2] shadow-xs transition hover:bg-[#245342] disabled:opacity-60"
+                >
+                  {saving ? "Saving..." : "Save Scenario"}
+                </button>
+                <Link
+                  href="/compare"
+                  className="rounded-xl border border-[#c4b397] bg-[#fffdf9] px-4 py-2.5 text-sm font-semibold text-[#231f1a] transition hover:border-[#9a5b25] hover:bg-[#f3e4d2]"
+                >
+                  Compare Saved Scenarios
+                </Link>
+              </div>
+            </div>
+
+            {saveMessage && savedUrl ? (
+              <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#b7d6c9] bg-[#e3efe9] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-[#245342]">
+                    {saveMessage}
+                  </p>
+                  <p className="mt-0.5 font-mono text-xs text-[#2f6b56]">
+                    {savedUrl}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={copyShareableUrl}
+                    className="rounded-lg border border-[#96c0ae] bg-[#fcf9f2] px-3 py-1.5 text-xs font-semibold text-[#245342] transition hover:bg-white"
+                  >
+                    {copied ? "Copied link" : "Copy link"}
+                  </button>
+                  <Link
+                    href={savedUrl}
+                    className="rounded-lg bg-[#2f6b56] px-3 py-1.5 text-xs font-semibold text-[#fcf9f2] transition hover:bg-[#245342]"
+                  >
+                    Open scenario →
+                  </Link>
+                </div>
+              </div>
             ) : null}
-            {savedUrl ? (
-              <p className="mt-2 text-sm">
-                Shareable URL:{" "}
-                <a className="text-[#7eb0ea] underline" href={savedUrl}>
-                  {savedUrl}
-                </a>
+
+            {saveError ? (
+              <p className="mt-3 rounded-xl border border-[#dfb4b0] bg-[#fbeae8] px-3.5 py-2.5 text-sm font-medium text-[#a3332d]">
+                {saveError}
               </p>
             ) : null}
-            {saveError ? (
-              <p className="mt-3 text-sm text-[#fca5a5]">{saveError}</p>
-            ) : null}
           </section>
-        </>
+        </div>
       ) : null}
     </div>
   );
