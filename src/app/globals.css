@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b1220;
+  --foreground: #e8eef7;
+  --navy: #0b1220;
+  --accent: #7eb0ea;
+  --card: #121a2b;
+  --border: #2a3a52;
+  --muted: #9aabc0;
+  --panel: #172235;
+  --input: #0f1726;
+  --highlight: #1a3358;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  background: var(--input);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+input[readonly] {
+  background: var(--panel);
+  color: var(--muted);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+option {
+  background: var(--card);
+  color: var(--foreground);
+}
