@@ -9,261 +9,282 @@ import { formatInr } from "@/lib/calculations";
 
 export default function HowItWorksPage() {
   return (
-    <article className="space-y-8">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight">How CloudWise works</h1>
-        <p className="mt-2 max-w-3xl text-[#9aabc0]">
-          These are the actual rules and formulas used by the application. All
-          prices come from the fictional ABES Cloud rate card, not from a real
-          cloud provider.
+    <article className="space-y-6">
+      <header className="beige-card rounded-3xl p-6 sm:p-8">
+        <span className="inline-flex rounded-full border border-[#d9ccb6] bg-[#ede4d3] px-3 py-1 text-xs font-semibold text-[#7c471a]">
+          Decision Rulebook &amp; Rate Card
+        </span>
+        <h1 className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#231f1a]">
+          How CloudWise decides
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#695e4f]">
+          Every recommendation rule, sizing formula, and price in the
+          application is documented here. All pricing comes from the fictional
+          ABES Cloud rate card in{" "}
+          <code className="rounded bg-[#ede4d3] px-1.5 py-0.5 font-mono text-xs text-[#231f1a]">
+            src/config/cloud-config.ts
+          </code>
+          .
         </p>
       </header>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">1. IaaS, PaaS and SaaS</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-          <li>
-            <strong>IaaS</strong> (Infrastructure as a Service) rents virtual
-            machines. The user manages the operating system and above.
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+            1. IaaS, PaaS and SaaS
+          </h2>
+          <ul className="mt-3 space-y-2.5 text-sm leading-6 text-[#352f27]">
+            <li>
+              <strong className="text-[#231f1a]">IaaS</strong> (Infrastructure
+              as a Service) rents virtual machines. The user manages the
+              operating system and above.
+            </li>
+            <li>
+              <strong className="text-[#231f1a]">PaaS</strong> (Platform as a
+              Service) provides a managed application platform. The provider
+              manages the OS and runtime.
+            </li>
+            <li>
+              <strong className="text-[#231f1a]">SaaS</strong> (Software as a
+              Service) delivers ready-made software, billed per user.
+            </li>
+          </ul>
+        </section>
+
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+            2. Cloud deployment models
+          </h2>
+          <ul className="mt-3 space-y-2.5 text-sm leading-6 text-[#352f27]">
+            <li>
+              <strong className="text-[#231f1a]">Public Cloud</strong> is owned
+              by a provider and shared by many customers.
+            </li>
+            <li>
+              <strong className="text-[#231f1a]">Private Cloud</strong> is
+              dedicated to one organisation and can keep data on campus.
+            </li>
+            <li>
+              <strong className="text-[#231f1a]">Hybrid Cloud</strong> combines
+              private and public clouds.
+            </li>
+            <li>
+              <strong className="text-[#231f1a]">Community Cloud</strong> is
+              shared by organisations with similar requirements.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section className="beige-card rounded-2xl p-6">
+        <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+          3. Recommendation rules
+        </h2>
+        <ul className="mt-3 grid gap-2.5 text-sm leading-6 text-[#352f27] sm:grid-cols-2">
+          <li className="rounded-xl border border-[#e4d8c3] bg-[#f6f1e7] p-3.5">
+            If <strong>OS-level control</strong> is required → recommend{" "}
+            <strong className="text-[#7c471a]">IaaS</strong>.
           </li>
-          <li>
-            <strong>PaaS</strong> (Platform as a Service) provides a managed
-            application platform. The provider manages the OS and runtime.
+          <li className="rounded-xl border border-[#e4d8c3] bg-[#f6f1e7] p-3.5">
+            Otherwise → recommend{" "}
+            <strong className="text-[#245342]">PaaS</strong> for a custom
+            application workload.
           </li>
-          <li>
-            <strong>SaaS</strong> (Software as a Service) delivers ready-made
-            software, usually billed per user.
+          <li className="rounded-xl border border-[#e4d8c3] bg-[#f6f1e7] p-3.5">
+            If <strong>data must stay on campus</strong> → recommend{" "}
+            <strong className="text-[#245342]">Private Cloud</strong>.
+          </li>
+          <li className="rounded-xl border border-[#e4d8c3] bg-[#f6f1e7] p-3.5">
+            Otherwise → recommend{" "}
+            <strong className="text-[#7c471a]">Public Cloud</strong>.
           </li>
         </ul>
-      </section>
-
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">2. Cloud deployment models</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-          <li>
-            <strong>Public Cloud</strong> is owned by a provider and shared by
-            many customers.
-          </li>
-          <li>
-            <strong>Private Cloud</strong> is dedicated to one organisation and
-            can keep data on campus.
-          </li>
-          <li>
-            <strong>Hybrid Cloud</strong> combines private and public clouds.
-          </li>
-          <li>
-            <strong>Community Cloud</strong> is shared by organisations with
-            similar requirements.
-          </li>
-        </ul>
-      </section>
-
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">3. Recommendation rules</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-          <li>If OS-level control is required, recommend IaaS.</li>
-          <li>Otherwise, recommend PaaS for a custom application workload.</li>
-          <li>
-            SaaS still appears in the cost comparison, but CloudWise does not
-            recommend SaaS because the form does not establish a ready-made
-            software requirement.
-          </li>
-          <li>If data must stay on campus, recommend Private Cloud.</li>
-          <li>Otherwise, recommend Public Cloud.</li>
-          <li>
-            Hybrid and Community Cloud are explained as alternatives, but the
-            form does not collect enough information to recommend them reliably.
-          </li>
-        </ul>
-      </section>
-
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">4. Target utilisation formula</h2>
-        <p className="mt-3 text-sm leading-6">
-          CloudWise keeps spare capacity by targeting{" "}
-          {SYSTEM_PARAMS.targetUtilisation * 100}% utilisation. Required
-          instances are:
-        </p>
-        <p className="mt-2 rounded bg-[#172235] px-3 py-2 font-mono text-sm">
-          ceil(requests / (instanceCapacity × {SYSTEM_PARAMS.targetUtilisation}))
-        </p>
-        <p className="mt-3 text-sm leading-6">
-          For monthly IaaS costing, CloudWise first selects the smallest VM size
-          whose usable capacity can support peak traffic. If even one Large VM
-          is not enough, it keeps Large VMs and increases the instance count.
+        <p className="mt-3 text-xs text-[#695e4f]">
+          SaaS is shown in the monthly cost table for completeness, and Hybrid
+          and Community Cloud are explained as alternative deployment options.
         </p>
       </section>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">5. Minimum instance rule</h2>
-        <p className="mt-3 text-sm leading-6">
-          CloudWise never provisions fewer than {SYSTEM_PARAMS.minInstances}{" "}
-          instance, even if traffic is zero.
-        </p>
-      </section>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-lg font-semibold text-[#231f1a]">
+            4. Target utilisation ({SYSTEM_PARAMS.targetUtilisation * 100}%)
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[#352f27]">
+            Required instances at any hour:
+          </p>
+          <p className="mt-2 rounded-xl border border-[#d9ccb6] bg-[#ede4d3] px-3 py-2 font-mono text-xs text-[#231f1a]">
+            ceil(req/s ÷ (capacity × {SYSTEM_PARAMS.targetUtilisation}))
+          </p>
+          <p className="mt-2 text-xs leading-5 text-[#695e4f]">
+            For IaaS monthly sizing, CloudWise chooses the smallest VM whose 70%
+            usable capacity fits peak traffic, or scales Large VMs out.
+          </p>
+        </section>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">6. One-hour scale-up delay</h2>
-        <p className="mt-3 text-sm leading-6">
-          The simulator starts with one provisioned instance at Hour 00. At each
-          later hour, the instances requested by the previous hour become
-          available. Scale-down also follows the previous hour&apos;s
-          requirement. If traffic rises faster than capacity, that hour is an
-          SLA breach.
-        </p>
-      </section>
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-lg font-semibold text-[#231f1a]">
+            5. Minimum instance rule
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[#352f27]">
+            CloudWise never provisions fewer than{" "}
+            <strong>{SYSTEM_PARAMS.minInstances}</strong> instance at any hour,
+            even when traffic drops near zero.
+          </p>
+        </section>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">7. ABES Cloud fictional rate card</h2>
-        <div className="mt-3 overflow-x-auto">
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-lg font-semibold text-[#231f1a]">
+            6. One-hour scale-up delay
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[#352f27]">
+            Hour 00 starts with 1 instance. Each subsequent hour receives the
+            previous hour&apos;s required count. Rapid spikes cause{" "}
+            <strong className="text-[#a3332d]">SLA breach hours</strong>.
+          </p>
+        </section>
+      </div>
+
+      <section className="beige-card rounded-2xl p-6">
+        <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+          7. ABES Cloud fictional rate card
+        </h2>
+        <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#2a3a52]">
-                <th className="py-2 pr-4">Resource</th>
-                <th className="py-2 pr-4">Price</th>
-                <th className="py-2">Capacity</th>
+              <tr className="border-b border-[#d9ccb6] bg-[#ede4d3]/80 text-xs font-semibold uppercase tracking-wider text-[#695e4f]">
+                <th className="rounded-tl-xl px-4 py-3">Resource</th>
+                <th className="px-4 py-3">Price</th>
+                <th className="rounded-tr-xl px-4 py-3">Capacity</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-[#e4d8c3]">
               {IAAS_VM_SIZES.map((size) => (
-                <tr key={size.id} className="border-b border-[#2a3a52]">
-                  <td className="py-2 pr-4">{size.label}</td>
-                  <td className="py-2 pr-4">₹{size.hourlyPrice}/hour</td>
-                  <td className="py-2">{size.capacityRps} requests/second</td>
+                <tr key={size.id} className="bg-[#fcf9f2]">
+                  <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                    {size.label}
+                  </td>
+                  <td className="px-4 py-2.5 tabular-nums">
+                    ₹{size.hourlyPrice}/hour
+                  </td>
+                  <td className="px-4 py-2.5 tabular-nums">
+                    {size.capacityRps} requests/second
+                  </td>
                 </tr>
               ))}
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">Reserved IaaS</td>
-                <td className="py-2 pr-4">
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  Reserved IaaS
+                </td>
+                <td className="px-4 py-2.5">
                   {RATE_CARD.iaas.reservedDiscount * 100}% discount
                 </td>
-                <td className="py-2">All {SYSTEM_PARAMS.hoursPerMonth} hours billed</td>
+                <td className="px-4 py-2.5">
+                  All {SYSTEM_PARAMS.hoursPerMonth} hours billed
+                </td>
               </tr>
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">{RATE_CARD.paas.label}</td>
-                <td className="py-2 pr-4">₹{RATE_CARD.paas.hourlyPrice}/hour</td>
-                <td className="py-2">{RATE_CARD.paas.capacityRps} requests/second</td>
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  {RATE_CARD.paas.label}
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
+                  ₹{RATE_CARD.paas.hourlyPrice}/hour
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
+                  {RATE_CARD.paas.capacityRps} requests/second
+                </td>
               </tr>
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">{RATE_CARD.saas.label}</td>
-                <td className="py-2 pr-4">
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  {RATE_CARD.saas.label}
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{RATE_CARD.saas.pricePerUserPerMonth}/user/month
                 </td>
-                <td className="py-2">Unlimited</td>
+                <td className="px-4 py-2.5">Unlimited</td>
               </tr>
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">On-premise server</td>
-                <td className="py-2 pr-4">
-                  {formatInr(RATE_CARD.onPremise.serverOneTimeCost)} one-time
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  On-premise server
                 </td>
-                <td className="py-2">{RATE_CARD.onPremise.capacityRps} requests/second</td>
+                <td className="px-4 py-2.5 tabular-nums">
+                  {formatInr(RATE_CARD.onPremise.serverOneTimeCost)} one-time
+                  (36 mo)
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
+                  {RATE_CARD.onPremise.capacityRps} requests/second
+                </td>
               </tr>
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">On-premise power and upkeep</td>
-                <td className="py-2 pr-4">
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  On-premise power &amp; upkeep
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
                   {formatInr(RATE_CARD.onPremise.powerAndUpkeepPerMonth)}/month
                 </td>
-                <td className="py-2">—</td>
+                <td className="px-4 py-2.5">—</td>
               </tr>
-              <tr className="border-b border-[#2a3a52]">
-                <td className="py-2 pr-4">Storage</td>
-                <td className="py-2 pr-4">
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  Storage
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{RATE_CARD.storage.pricePerGbMonth}/GB-month
                 </td>
-                <td className="py-2">—</td>
+                <td className="px-4 py-2.5">—</td>
               </tr>
-              <tr>
-                <td className="py-2 pr-4">Data transfer out</td>
-                <td className="py-2 pr-4">
+              <tr className="bg-[#fcf9f2]">
+                <td className="px-4 py-2.5 font-medium text-[#231f1a]">
+                  Data transfer out
+                </td>
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{RATE_CARD.dataTransferOut.pricePerGb}/GB
                 </td>
-                <td className="py-2">—</td>
+                <td className="px-4 py-2.5">—</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-[#9aabc0]">
+        <p className="mt-3 text-xs text-[#695e4f]">
           Predefined curves: College ERP peak{" "}
-          {Math.max(...TRAFFIC_TEMPLATES["college-erp"].traffic)} rps, Food
-          Delivery peak {Math.max(...TRAFFIC_TEMPLATES["food-delivery"].traffic)}{" "}
-          rps. System parameters are stored in{" "}
-          <code>src/config/cloud-config.ts</code>.
+          {Math.max(...TRAFFIC_TEMPLATES["college-erp"].traffic)} req/s, Food
+          Delivery peak{" "}
+          {Math.max(...TRAFFIC_TEMPLATES["food-delivery"].traffic)} req/s.
+          Monthly on-premise amortised cost ={" "}
+          {formatInr(monthlyOnPremiseCost())}.
         </p>
       </section>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">8. Monthly cost calculation</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-          <li>
-            On-demand IaaS compute = instances × hourly VM price ×{" "}
-            {SYSTEM_PARAMS.hoursPerMonth}.
-          </li>
-          <li>
-            Reserved IaaS compute = on-demand IaaS compute ×{" "}
-            {1 - RATE_CARD.iaas.reservedDiscount}.
-          </li>
-          <li>
-            PaaS compute = required PaaS instances × ₹
-            {RATE_CARD.paas.hourlyPrice} × {SYSTEM_PARAMS.hoursPerMonth}.
-          </li>
-          <li>
-            SaaS = number of users × ₹{RATE_CARD.saas.pricePerUserPerMonth}.
-          </li>
-          <li>
-            On-premise monthly cost = ({RATE_CARD.onPremise.serverOneTimeCost} /{" "}
-            {RATE_CARD.onPremise.amortisationMonths}) +{" "}
-            {RATE_CARD.onPremise.powerAndUpkeepPerMonth} ={" "}
-            {formatInr(monthlyOnPremiseCost())}.
-          </li>
-          <li>
-            Storage cost = storage GB × ₹{RATE_CARD.storage.pricePerGbMonth}.
-            Transfer cost = data-out GB × ₹{RATE_CARD.dataTransferOut.pricePerGb}.
-          </li>
-          <li>
-            Cloud options include storage and transfer. SaaS also includes those
-            charges so the supplied workload costs stay comparable. On-premise
-            storage and transfer are shown as ₹0 because the rate card does not
-            list separate on-premise charges.
-          </li>
-        </ul>
-      </section>
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+            8. Over-provisioning waste &amp; SLA breaches
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-[#352f27]">
+            Uses IaaS Small (100 req/s, ₹4/hr) when IaaS is recommended, and
+            PaaS (150 req/s, ₹6/hr) when PaaS is recommended.
+          </p>
+          <p className="mt-3 rounded-xl border border-[#d9ccb6] bg-[#ede4d3] px-3 py-2 font-mono text-xs text-[#231f1a]">
+            waste % = (fixed inst-hrs − required inst-hrs) ÷ fixed inst-hrs ×
+            100
+          </p>
+          <p className="mt-2 rounded-xl border border-[#d9ccb6] bg-[#ede4d3] px-3 py-2 font-mono text-xs text-[#231f1a]">
+            money saved = (fixed inst-hrs − actual inst-hrs) × hourly price
+          </p>
+        </section>
 
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">
-          9. Over-provisioning waste and SLA breaches
-        </h2>
-        <p className="mt-3 text-sm leading-6">
-          The simulator uses the IaaS Small VM baseline (100 requests/second, ₹4
-          /hour) when IaaS is recommended, and the PaaS instance (150
-          requests/second, ₹6/hour) when PaaS is recommended.
-        </p>
-        <p className="mt-2 rounded bg-[#172235] px-3 py-2 font-mono text-sm">
-          waste % = (fixed instance-hours − required instance-hours) / fixed
-          instance-hours × 100
-        </p>
-        <p className="mt-2 rounded bg-[#172235] px-3 py-2 font-mono text-sm">
-          money saved = (fixed instance-hours − actual provisioned
-          instance-hours) × hourly instance price
-        </p>
-        <p className="mt-3 text-sm leading-6">
-          An hour is an SLA breach when hourly requests are greater than
-          provisioned instances × instance capacity ×{" "}
-          {SYSTEM_PARAMS.targetUtilisation}. The simulation does not guarantee
-          SLA compliance.
-        </p>
-      </section>
-
-      <section className="rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5">
-        <h2 className="text-xl font-semibold">
-          10. Elasticity and measured service
-        </h2>
-        <p className="mt-3 text-sm leading-6">
-          Elasticity means capacity can grow or shrink with demand. In
-          CloudWise, required instances change each hour with the traffic curve.
-          Measured service means usage is metered and billed. Here, compute is
-          billed by instance-hours, storage by GB-month, and transfer by GB out.
-        </p>
-      </section>
+        <section className="beige-card rounded-2xl p-6">
+          <h2 className="font-display text-xl font-semibold text-[#231f1a]">
+            9. Elasticity &amp; measured service
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-[#352f27]">
+            Elasticity allows capacity to scale with demand across the 24-hour
+            traffic curve. Measured service meters compute by instance-hours,
+            storage by GB-month, and transfer by GB out—contrasting with fixed
+            peak provisioning and upfront on-premise CapEx.
+          </p>
+        </section>
+      </div>
     </article>
   );
 }

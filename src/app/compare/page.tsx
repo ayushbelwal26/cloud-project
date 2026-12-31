@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ScenarioComparison } from "@/components/ScenarioComparison";
 import { apiUrl } from "@/lib/api";
@@ -21,7 +22,12 @@ export default function ComparePage() {
           setError(data.error || "Saved scenarios could not be loaded.");
           return;
         }
-        setScenarios(data.scenarios as SavedScenario[]);
+        const loaded = data.scenarios as SavedScenario[];
+        setScenarios(loaded);
+        if (loaded.length >= 2) {
+          setLeftId(loaded[0].id);
+          setRightId(loaded[1].id);
+        }
       } catch {
         setError("Could not reach the scenarios API.");
       } finally {
@@ -34,67 +40,108 @@ export default function ComparePage() {
   const left = scenarios.find((scenario) => scenario.id === leftId);
   const right = scenarios.find((scenario) => scenario.id === rightId);
 
+  function swapScenarios() {
+    setLeftId(rightId);
+    setRightId(leftId);
+  }
+
   return (
-    <div className="space-y-6">
-      <section>
-        <h1 className="text-3xl font-semibold tracking-tight">Compare scenarios</h1>
-        <p className="mt-2 text-[#9aabc0]">
-          Select two saved scenarios to compare workload inputs, recommendations
-          and monthly costs.
+    <div className="space-y-8">
+      <section className="beige-card rounded-3xl p-6 sm:p-8">
+        <span className="inline-flex rounded-full border border-[#d9ccb6] bg-[#ede4d3] px-3 py-1 text-xs font-semibold text-[#7c471a]">
+          Side-by-Side Analysis
+        </span>
+        <h1 className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#231f1a]">
+          Compare saved scenarios
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#695e4f]">
+          Select any two workloads persisted in Neon PostgreSQL to inspect cost
+          deltas, deployment choices, and capacity profiles side by side.
         </p>
       </section>
 
-      {loading ? <p className="text-sm text-[#9aabc0]">Loading saved scenarios...</p> : null}
+      {loading ? (
+        <div className="beige-card rounded-2xl p-6 text-sm text-[#695e4f]">
+          Loading saved scenarios from Neon PostgreSQL...
+        </div>
+      ) : null}
+
       {error ? (
-        <p className="rounded border border-[#7f1d1d] bg-[#3a1d1d] px-4 py-3 text-sm text-[#fecaca]">
+        <p className="rounded-xl border border-[#dfb4b0] bg-[#fbeae8] px-4 py-3 text-sm font-medium text-[#a3332d]">
           {error}
         </p>
       ) : null}
 
       {!loading && !error && scenarios.length < 2 ? (
-        <p className="rounded border border-[#2a3a52] bg-[#121a2b] px-4 py-3 text-sm">
-          At least two saved scenarios are required for comparison. Analyse a
-          workload and use Save Scenario first.
-        </p>
+        <div className="beige-card rounded-2xl p-6 text-sm text-[#352f27]">
+          <p className="font-semibold text-[#231f1a]">
+            At least two saved scenarios are required for comparison.
+          </p>
+          <p className="mt-1 text-[#695e4f]">
+            Currently found {scenarios.length} saved scenario(s). Analyse a
+            workload on the Advisor page and save two scenarios first.
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-flex rounded-xl bg-[#9a5b25] px-4 py-2 text-xs font-semibold text-[#fcf9f2] hover:bg-[#7c471a]"
+          >
+            Go to Workload Advisor →
+          </Link>
+        </div>
       ) : null}
 
       {scenarios.length >= 2 ? (
-        <div className="grid gap-4 rounded-lg border border-[#2a3a52] bg-[#121a2b] p-5 sm:grid-cols-2">
-          <label className="text-sm">
-            <span className="font-medium">Scenario A</span>
-            <select
-              className="mt-1 w-full rounded border border-[#2a3a52] px-3 py-2"
-              value={leftId}
-              onChange={(event) => setLeftId(event.target.value)}
+        <div className="beige-card rounded-2xl p-6">
+          <div className="grid items-end gap-4 md:grid-cols-[1fr_auto_1fr]">
+            <label className="block text-sm">
+              <span className="font-semibold text-[#7c471a]">Scenario A</span>
+              <select
+                className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
+                value={leftId}
+                onChange={(event) => setLeftId(event.target.value)}
+              >
+                <option value="">Select Scenario A</option>
+                {scenarios.map((scenario) => (
+                  <option key={scenario.id} value={scenario.id}>
+                    {scenario.name} ({scenario.users} users ·{" "}
+                    {scenario.recommendedServiceModel})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={swapScenarios}
+              className="rounded-xl border border-[#c4b397] bg-[#f6f1e7] px-3.5 py-2.5 text-xs font-semibold text-[#231f1a] transition hover:border-[#9a5b25] hover:bg-[#f3e4d2]"
             >
-              <option value="">Select a scenario</option>
-              {scenarios.map((scenario) => (
-                <option key={scenario.id} value={scenario.id}>
-                  {scenario.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm">
-            <span className="font-medium">Scenario B</span>
-            <select
-              className="mt-1 w-full rounded border border-[#2a3a52] px-3 py-2"
-              value={rightId}
-              onChange={(event) => setRightId(event.target.value)}
-            >
-              <option value="">Select a scenario</option>
-              {scenarios.map((scenario) => (
-                <option key={scenario.id} value={scenario.id}>
-                  {scenario.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              Swap A ↔ B
+            </button>
+
+            <label className="block text-sm">
+              <span className="font-semibold text-[#245342]">Scenario B</span>
+              <select
+                className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
+                value={rightId}
+                onChange={(event) => setRightId(event.target.value)}
+              >
+                <option value="">Select Scenario B</option>
+                {scenarios.map((scenario) => (
+                  <option key={scenario.id} value={scenario.id}>
+                    {scenario.name} ({scenario.users} users ·{" "}
+                    {scenario.recommendedServiceModel})
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
       ) : null}
 
       {left && right && left.id === right.id ? (
-        <p className="text-sm text-[#fca5a5]">Please select two different scenarios.</p>
+        <p className="rounded-xl border border-[#dfb4b0] bg-[#fbeae8] px-4 py-3 text-sm font-medium text-[#a3332d]">
+          Please select two different scenarios to compare.
+        </p>
       ) : null}
 
       {left && right && left.id !== right.id ? (
